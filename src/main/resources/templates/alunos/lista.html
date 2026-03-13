@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{alunos/fragments/head :: head('Lista de Alunos')}"></head>
+<body>
+<div class="container">
+    <h1>Alunos</h1>
+    <div class="form-actions">
+        <a th:href="@{/alunos/novo}" class="btn btn-primary">Novo Aluno</a>
+    </div>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Idade</th>
+            <th>Curso</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="aluno : ${alunos}">
+            <td th:text="${aluno.id}">1</td>
+            <td th:text="${aluno.nome}">Nome</td>
+            <td th:text="${aluno.email}">Email</td>
+            <td th:text="${aluno.idade}">Idade</td>
+            <td th:text="${aluno.curso}">Curso</td>
+            <td class="actions">
+                <a th:href="@{'/alunos/editar/' + ${aluno.id}}" class="btn btn-info btn-sm">Editar</a>
+                <form th:action="@{'/alunos/excluir/' + ${aluno.id}}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir?');">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(alunos)}">
+            <td colspan="6" class="empty-message">Nenhum aluno cadastrado.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+
